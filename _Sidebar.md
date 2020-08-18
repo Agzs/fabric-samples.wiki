@@ -1,7 +1,7 @@
 
-[Home](https://github.com/Agzs/fabric-samples/tree/sample)
+[Home](https://github.com/Agzs/fabric-samples/wiki)
 
-## Fabric实战
+## Fabric实战操作步骤
 
 [单机安装部署](https://github.com/Agzs/fabric-samples/wiki/%E5%8D%95%E6%9C%BA%E5%AE%89%E8%A3%85%E9%83%A8%E7%BD%B2)
 
