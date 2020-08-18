@@ -2,6 +2,8 @@ Welcome to the fabric-samples wiki!
 
 These wikis are for sample branch, which is based on v1.4.0
 
+[早期fabric-v0.6版本文档](https://github.com/Agzs/Hyperledger/wiki)
+
 ## Fabric官方汉化文档
 [Fabric-Release](https://hyperledger-fabric.readthedocs.io/zh_CN/latest)
 
