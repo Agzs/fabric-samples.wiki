@@ -19,3 +19,25 @@ Fabric中的账本分为两部分:
 
 ### 二、Fabric中使用couchdb作为数据库
 
+`fabric-samples/first-network/docker-compose-couch.yaml`文件中，可以看到：
+- 每个peer分别对应一个couchDB：peer0依赖couchdb0，peer1依赖couchdb1
+- 每个couchdb都可以设置用户名和密码：`COUCHDB_USER`和`COUCHDB_PASSWORD`
+
+具体相关实战操作，在`fabric-samples/first-network`目录下，执行下列操作：
+```
+# 销毁之前的容器
+./byfn.sh down
+
+# 指定couchdb作为world state的数据库，并下载容器，启动容器
+./byfn.sh up -s couchdb
+
+# 上一条指令，等同于本条指令，其中-f file，up代表第一次启动，后续启动可以换成start，-d 后台运行
+docker-compose -f  docker-compose-cli.yaml -f docker-compose-couch.yaml up -d
+
+# 查看容器，可以看到4个couchdb和4个peer容器
+docker ps -a
+
+# 打开浏览器，web管理couchDB，网址格式：http://ip:5984/_utils/
+http://127.0.0.1:5984/_utils/
+
+```
