@@ -11,6 +11,34 @@
 - Key级别的策略（较少用）--> key-value数据库
 
 #### 1.1 系统级别的策略  
+比如`fabric-samples/first-network/channel-artifacts/sys_config.json`中
+```
+ "channel_group": {
+        .....
+        "mod_policy": "/Channel/Orderer/Admins", 
+        "policies": {
+          "Admins": {
+            "mod_policy": "/Channel/Orderer/Admins",
+            "policy": {
+              "type": 1,
+              "value": {
+                "identities": [],
+                "rule": {
+                  "n_out_of": {
+                    "n": 0,
+                    "rules": []
+                  }
+                },
+                "version": 0
+              }
+            },
+            "version": "0"
+          }
+        },
+ ......
+```
+#### 1.2 Chaincode级别的策略 
+角色分类：
 ```
 ‘Org1.admin’: Org1MSP的admin
 
@@ -21,6 +49,7 @@
 ‘Org1.peer’:  Org1MSP的任一peer节点
 ```
 
+简单策略：
 ```
 OR('Org1.member', 'Org2.member')
 
@@ -29,6 +58,6 @@ AND('Org1.member', 'Org2.member', 'Org3.member')
 OR(AND('Org1.member', 'Org2.member'), AND('Org1.member', 'Org3.member'), AND('Org2.member', 'Org3.member'))
 
 OutOf(2, 'Org1.member', 'Org2.member', 'Org3.member')
-```
 
-#### 1.2 Chaincode级别的策略 
+# 后两条策略等价
+```
