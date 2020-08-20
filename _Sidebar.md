@@ -17,9 +17,7 @@
 
 [MSP](https://github.com/Agzs/fabric-samples/wiki/MSP)
 
-[Ledger](https://github.com/Agzs/fabric-samples/wiki/Ledger)
-
-[Key-Value DB](https://github.com/Agzs/fabric-samples/wiki/Key_Value-DB)
+[Ledger and KV-DB](https://github.com/Agzs/fabric-samples/wiki/Ledger-and-couchDB)
 
 [Chaincode](https://github.com/Agzs/fabric-samples/wiki/Chaincode)
 
