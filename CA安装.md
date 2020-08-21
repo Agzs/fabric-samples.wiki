@@ -106,12 +106,52 @@ fabric-ca/clients/
 ```
 # （必须）登录admin账户，注册证书
 fabric-ca-client enroll -u http://admin:adminpw@localhost:7054 
+
 # 为admin用户注册证书，密码为ordererpwd
 # admin等用户都属于client，注意和上面的节点证书区分
 fabric-ca-client  register --id.name Admin@example.com --id.type client --id.affiliation "com.example" --id.attrs '"hf.Registrar.Roles=client,orderer,peer,user","hf.Registrar.DelegateRoles=client,orderer,peer,user",hf.Registrar.Attributes=*,hf.GenCRL=true,hf.Revoker=true,hf.AffiliationMgr=true,hf.IntermediateCA=true,role=admin:ecert' --id.secret ordererpwd
 
-
-
+# （必须）登录orderer.admin账户，注册证书
 fabric-ca-client enroll -u http://Admin@example.com:ordererpwd@localhost:7054 -H example.com/users/Admin@example.com
-
 ```
+查看证书列表，`cd $HOME/fabric-ca/clients/`，目录结构如下：
+```
+fabric-ca/clients/
+├── example.com
+│   ├── msp
+│   │   ├── cacerts
+│   │   │   └── localhost-7054.pem
+│   │   ├── IssuerPublicKey
+│   │   ├── IssuerRevocationPublicKey
+│   │   ├── keystore
+│   │   ├── signcerts
+│   │   └── user
+│   └── users
+│       └── Admin@example.com
+│           ├── fabric-ca-client-config.yaml
+│           └── msp
+│               ├── cacerts
+│               │   └── localhost-7054.pem
+│               ├── IssuerPublicKey
+│               ├── IssuerRevocationPublicKey
+│               ├── keystore
+│               │   └── 2836cf7141306430a9d36d22d591fd0a8fad4e6b90fab6226b1c002a11838b74_sk
+│               ├── signcerts
+│               │   └── cert.pem
+│               └── user
+├── fabric-ca-client-config.yaml
+└── msp
+    ├── cacerts
+    │   └── localhost-7054.pem
+    ├── IssuerPublicKey
+    ├── IssuerRevocationPublicKey
+    ├── keystore
+    │   └── 227919dc2880b5001b90c3662df86343457cb73dcf9270913e5e72f79f057387_sk
+    ├── signcerts
+    │   └── cert.pem
+    └── user
+
+18 directories, 15 files
+```
+
+### 2. 源码方式安装
