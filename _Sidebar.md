@@ -11,7 +11,7 @@
 
 [多机部署](https://github.com/Agzs/fabric-samples/wiki/%E5%A4%9A%E6%9C%BA%E9%83%A8%E7%BD%B2)
 
-[CA安装](https://github.com/Agzs/fabric-samples/wiki/CA%E5%AE%89%E8%A3%85)
+[安装Fabric-CA](https://github.com/Agzs/fabric-samples/wiki/CA%E5%AE%89%E8%A3%85)
 
 ## 核心组件
 
