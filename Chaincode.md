@@ -63,7 +63,9 @@ peer chaincode query -C mychannel -n mycc -c '{"Args":["query","a"]}'
 
 > 为什么`invoke`和`query`操作，要在`peer chaincode XXX`和`{"Args":["XXX",...]}`同时指定XXX操作?
 
- 这是因为`invoke`操作，涉及到状态更改，需要满足一定的背书策略，而`peer chaincode invoke ...`命令中的具体节点和证书，便是满足背书策略的节点，所以此处需要指定`invoke`操作，进行背书；而`query`操作，不涉及到状态更改，不需要背书策略；所以需要通过`peer chaincode XXX`区分`invoke`和`query`操作。而`{"Args":["XXX",...]}`中的XXX操作是chaincode中命名的函数，相关代码如下所示：
+ 这是因为`invoke`操作，涉及到状态更改，需要满足一定的背书策略，而`peer chaincode invoke ...`命令中的具体节点和证书，便是满足背书策略的节点，所以此处需要指定`invoke`操作，进行背书；而`query`操作，不涉及到状态更改，不需要背书策略；所以需要通过`peer chaincode XXX`区分`invoke`和`query`操作。<br/>
+
+`{"Args":["XXX",...]}`中的XXX操作是chaincode中命名的函数，用来区分其内部invoke的函数，相关代码如下所示：
 ```go
 func (t *SimpleChaincode) Invoke(stub shim.ChaincodeStubInterface) pb.Response {
 	fmt.Println("ex02 Invoke")
