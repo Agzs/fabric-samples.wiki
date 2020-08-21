@@ -13,7 +13,7 @@ order service 上块处理过程，分为三个阶段：
 > 并非所有的peer都必须链接到order，peer之间共享账本可以通过gossip方式进行区块共享传递。每一个peer独立的校验接收到的区块，即验证区块是否正确的背书，如果验证不通过，不会更新world state
 
 ### 2. orderer service的实现
-对于一个智能合约的开发者来说，order的实现是透明的。目前，fabric-v1.4.0支持solo和kafka，fabric-v1.4.0实现了raft，v1.4.3完成了迁移。
+对于一个智能合约的开发者来说，order的实现是透明的。目前，fabric-v1.4.0支持solo和kafka，fabric-v1.4.1引入了raft，v1.4.2完成了迁移。
 
 `fabric-samples/first-network/byfn.sh`文件默认`CONSENSUS_TYPE="solo"`，位于该文件493行，可以修改为`CONSENSUS_TYPE="kafka"`
 
@@ -24,3 +24,4 @@ order service 上块处理过程，分为三个阶段：
 kafka是一种cft容错的，一种基于zk实现leader-folower模式，kafka实际上是半去中心化
 
 #### 2.3 raft模式
+Raft是一种基于etcd的崩溃容错（CFT）排序服务。Raft遵循“领导者和追随者”模型，其中每个通道都会选举一个leader，而且它的决策会复制给追随者。和基于Kafka的排序服务相比，基于Raft的排序服务将变得更容易设置和管理，并且它的设计允许遍布全球的组织成为分散的排序服务贡献节点。
