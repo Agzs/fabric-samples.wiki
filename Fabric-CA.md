@@ -1,23 +1,21 @@
-Fabric-ca
+## Fabric-ca
+
+MSP可以通过openssl, cryptogen, fabric-ca三种方式生成证书
+
+### 1.fabric-ca相关概念
+
+- fabric-ca 分为server和client，其中Server数据存储支持db和ldap
+- 与server的交互可以是client，也可以是sdk，同时server发布了一些rest接口，通过rest接口来交互
+- 一个服务器可以包含多个CAs，每个CA可以代表一个组织机构，一般是一个组织机构一个CA服务器
+- Fabric-ca也可以配置中间ca，即rootCA签发中间ca，然后中间ca进行往下签发
+
+### 2. fabric-ca安装
 
 
-生成证书
+#### 2.1 Docker安装
 
-Docker安装
+[安装文档](https://github.com/Agzs/fabric-samples/wiki/CA%E5%AE%89%E8%A3%85)
 
-源代码安装
+#### 2.2 源代码安装
 
-
-fabric-ca 分为server和client
-
-通过与server的交互可以是client，也可以是sdk，
-同时server发布了一些列的rest接口，通过rest接口来交互
-
-一个服务器可以包含多个CAs，每个CA可以代表一个
-组织机构
-
-
-Server数据存储支持db，ldap
-
-Fabric-ca也可以配置中间ca
 
