@@ -39,6 +39,19 @@
 
 [fabric-code-analysis](https://agzs.gitbook.io/fabric-code-analysis/) 
 
-[](https://app.gitbook.com/@agzs/s/fabric-code-analysis/)
-
 []()
+
+
+## go语言小记
+
+[内置函数append()](https://github.com/Agzs/fabric-samples/wiki/append()%E5%87%BD%E6%95%B0)
+
+[Comma-Ok断言](https://github.com/Agzs/fabric-samples/wiki/comma-ok)
+
+## dev
+
+[Git merge](https://github.com/Agzs/fabric-samples/wiki/git-merge)
+
+[Git pull撤销误操作](https://github.com/Agzs/fabric-samples/wiki/git-pull-%E6%92%A4%E9%94%80%E8%AF%AF%E6%93%8D%E4%BD%9C)
+
+[循环导包问题](https://github.com/Agzs/fabric-samples/wiki/solve-reported-error)
